@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 furry-maimai-fork
 // mods/wenflash/lyrics.mjs
 // 文闪要的是「逐字」模型：每个字有自己的起止时间、关键词颜色和随机的装饰结果。
 // 时间优先取 line.words 的逐字时间，没有就按行均分。

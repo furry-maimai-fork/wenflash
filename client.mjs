@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 furry-maimai-fork
 // mods/wenflash/client.mjs
 // Folium 歌词动画「文闪」：链式排版 + 逐字入场闪烁 + 纯色块 / 镂空 / 关键词辉光。
 // 结构分四层：

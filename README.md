@@ -33,6 +33,8 @@ Folia / Folium 的「文闪」歌词样式：链式排版 + 逐字入场闪烁�
 
 本模组整体以 **GNU Affero General Public License v3.0** 发布，许可证全文见 [LICENSE](LICENSE)。
 
+Copyright (C) 2026 furry-maimai-fork。
+
 ## 说明
 
 - 纯渲染端：没有 `main` 入口，不声明任何 permission、`embedOrigins` 或 `experimental`。
