@@ -893,42 +893,19 @@ export const SETTINGS = [
         },
         "options": [
             {
-                "value": "white",
+                "value": "semi",
                 "label": {
-                    "zh-CN": "纯白（Zilux2 默认）"
+                    "zh-CN": "半透明（默认，露出宿主背景，保留黑边与镜头）"
                 }
             },
             {
-                "value": "black",
+                "value": "clear",
                 "label": {
-                    "zh-CN": "纯黑"
-                }
-            },
-            {
-                "value": "custom",
-                "label": {
-                    "zh-CN": "自定义颜色"
-                }
-            },
-            {
-                "value": "cover",
-                "label": {
-                    "zh-CN": "透明（露出宿主背景）"
+                    "zh-CN": "完全透明（只有文字）"
                 }
             }
         ],
-        "defaultValue": "white"
-    },
-    {
-        "key": "backdropColor",
-        "type": "color",
-        "label": {
-            "zh-CN": "自定义背景颜色"
-        },
-        "group": {
-            "zh-CN": "歌词背景"
-        },
-        "defaultValue": "#0d0d12"
+        "defaultValue": "semi"
     },
     {
         "key": "decorIntensity",
@@ -990,9 +967,9 @@ export const SETTINGS = [
         "group": {
             "zh-CN": "镜头移动"
         },
-        "defaultValue": true,
+        "defaultValue": false,
         "description": {
-            "zh-CN": "打开时不画上下黑边，画面铺满整屏；关掉后按「黑边占比上限」画回电影黑边。"
+            "zh-CN": "半透明背景时，打开去掉上下黑边、画面铺满；关掉按「黑边占比上限」保留黑边与镜头收窄。完全透明背景不受它影响。"
         }
     },
     {

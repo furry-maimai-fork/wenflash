@@ -43,15 +43,19 @@ const engineSettings = (values) => {
         ...rest
     } = values || {};
     const axis = (value, fallback) => (Number.isFinite(Number(value)) ? Number(value) : fallback);
+    // 背景只有两档：半透明（默认，舞台自己铺一层半透明白纱）和完全透明。
+    const semi = (values?.backdropMode ?? 'semi') !== 'clear';
     return {
         ...rest,
+        // 两种情况引擎的根节点都透明，底色由 stageColor() 画在 host 上。
+        backdropMode: 'cover',
         splitLyrics: layout !== 'whole',
         mixedLyrics: layout === 'mixed',
         curve: [axis(curveX1, 0), axis(curveY1, 0), axis(curveX2, 1), axis(curveY2, 1)],
         cameraCurve: [axis(cameraCurveX1, 0), axis(cameraCurveY1, 0), axis(cameraCurveX2, 1), axis(cameraCurveY2, 1)],
         cameraZoomCurve: [axis(cameraZoomCurveX1, 0), axis(cameraZoomCurveY1, 0), axis(cameraZoomCurveX2, 1), axis(cameraZoomCurveY2, 1)],
-        // 「全屏（去掉黑边）」打开时把黑边占比压到 0；关掉才按滑杆值画回电影黑边。
-        letterboxPercent: fullscreen === false ? axis(rest.letterboxPercent, 25) : 0,
+        // 半透明档保留「视角变窄 + 左右晃」的黑边与镜头；全屏开关打开、或选完全透明时压到 0。
+        letterboxPercent: semi && fullscreen === false ? axis(rest.letterboxPercent, 25) : 0,
     };
 };
 
@@ -67,13 +71,10 @@ const textureResolution = (values, hostScale) => {
     return Math.max(0.5, Math.min(3, value));
 };
 
-/** 舞台底色跟设置里的「背景」走；透明档不铺底色，宿主背景从下面透出。 */
+/** 舞台底色：半透明档铺一层半透明白纱（宿主背景透出来），完全透明档不铺。 */
 const stageColor = (values) => {
-    const mode = values?.backdropMode;
-    if (mode === 'black') return '#000000';
-    if (mode === 'custom') return typeof values.backdropColor === 'string' ? values.backdropColor : '#0d0d12';
-    if (mode === 'cover') return 'transparent';
-    return '#ffffff';
+    if (values?.backdropMode === 'clear') return 'transparent';
+    return 'rgba(255, 255, 255, 0.55)';
 };
 
 const read = (fn, fallback) => {
@@ -212,7 +213,7 @@ const mountWenflash = async (folium, container, ctx) => {
     let visible = read(() => ctx.getDisplay()?.showText, true) !== false;
     // 透明表面（OBS、透明导出）不铺底色，和内置样式一样让画面透明。
     const transparentSurface = Boolean(read(() => ctx.getSurface(), null)?.transparent);
-    const stageValues = () => (transparentSurface ? { ...values, backdropMode: 'cover' } : values);
+    const stageValues = () => (transparentSurface ? { ...values, backdropMode: 'clear' } : values);
 
     // 与 Zilux2 的 applyTextTint 一样：先按「歌名|歌手」散列出兜底色板；封面取色能等到就等，
     // 拿不到再退回兜底（Zilux2 也是拿到封面色才建舞台，避免整首编译两次、颜色跳一下）。
