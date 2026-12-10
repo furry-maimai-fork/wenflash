@@ -10,13 +10,16 @@ Tempera 的 `glyphsOnly` 管线），模组只负责把 Folia 的歌词、主题
 ![文闪](preview.jpg)
 
 - 模组 id：`wenflash`
-- 版本：2.0.0
+- 版本：2.0.1
 - 作者：furry-maimai-fork（https://github.com/furry-maimai-fork）
 - 权限：无。纯渲染端：没有 `main` 入口，不读写宿主数据；除了用宿主已经给的封面地址取色（和宿主自己显示封面同一条请求），不请求任何其它网络地址。
 - 入口：`client.mjs`；在 `folium.registries.visualizers` 注册歌词样式 `wenflash`。
 - 依赖：Folium 1，Folia `>= 0.8.0`。
 
-## 2.0.0：换成 Zilux2 的引擎
+## 2.0.x：换成 Zilux2 的引擎
+
+2.0.1 是给模组市场的整改版：引擎不再读写宿主页面的 `localStorage`（构建时换成舞台内的内存实现），
+并清掉了 Pixi 默认的 Basis / KTX 转码器 CDN 地址；画面与参数没有变化。
 
 1.1.0 及以前是按截图和参数手写的一套近似实现（DOM + Canvas2D），排版、镜头、湿墨、绘线和
 印刷质感都和 Zilux2 有差距。2.0.0 把 Zilux2 的整条 `createWenflashScene` 管线原样打包进来：
