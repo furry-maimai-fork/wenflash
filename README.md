@@ -101,6 +101,8 @@ Copyright (C) 2026 furry-maimai-fork。
 ## 说明
 
 - 纯渲染端：没有 `main` 入口，不声明任何 permission、`embedOrigins` 或 `experimental`。
+- 不读写宿主页面的 `localStorage`：引擎里的存储调用在构建时换成舞台内的内存实现，Zilux2 的本机偏好
+  （flowSettings / overlapSettings / wenflash 设置 / 轮换历史 / perf）不会混进 Folia 的存储。
 - 背景默认「半透明」：一层半透明白纱盖在宿主背景上，黑边与镜头收窄照旧；「完全透明」不铺底色、不画黑边，
   宿主背景整屏可见。底部字幕关掉：文闪不画翻译，和 Zilux2 一致。
 - 随机种子取当前歌曲的 `ctx.seed`：同一首歌的预览、播放和导出一致；Zilux2 是每次播放随机。
